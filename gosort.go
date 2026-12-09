@@ -1,13 +1,13 @@
-// Name Surname StudentID
-// Resources used: <every AI tool, website and book you used; details in comments where you used them>
+// Yigit Kesler 251ADB030
+// Resources used: Rtu lab instructions, Chatgpt (conversation link:)
 
 package main
-
+import "math"
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
-	StudentName    = "Name"
-	StudentSurname = "Surname"
-	StudentID      = "StudentID"
+	StudentName    = "Yigit"
+	StudentSurname = "Kesler"
+	StudentID      = "251ADB030"
 )
 
 // Do not import "sort" or "slices" in this file. Sorting of chunks is done by
@@ -15,9 +15,13 @@ const (
 
 // ChunkCount returns how many chunks n numbers are split into:
 // ceil(sqrt(n)), but never fewer than 4.                              (grade 4)
+// Chatgpt: checked the ChunkCount implementation.
+// Prompt: "Check if my ChunkCount function is correct."
 func ChunkCount(n int) int {
-	// TODO
-	return 0
+	if n <= 16 {
+		return 4
+	}
+	return int(math.Ceil(math.Sqrt(float64(n))))
 }
 
 // SplitChunks splits nums into exactly k chunks, keeping the original order.

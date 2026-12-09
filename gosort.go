@@ -1,5 +1,5 @@
 // Yigit Kesler 251ADB030
-// Resources used: Rtu lab instructions, Chatgpt (conversation link:)
+// Resources used: Rtu lab instructions, Chatgpt (conversation link:https://chatgpt.com/share/6b197b90-57b4-83ed-ba37-27fac4281b06)
 
 package main
 
@@ -23,8 +23,9 @@ const (
 
 // ChunkCount returns how many chunks n numbers are split into:
 // ceil(sqrt(n)), but never fewer than 4.                              (grade 4)
-// Chatgpt: checked the ChunkCount implementation.
-// Prompt: "Check if my ChunkCount function is correct."
+// AI (Chatgpt): Prompt: "I wrote the ChunkCount function can you check if it's correct"
+// Used to check the function.
+// Link: https://chatgpt.com/share/6b197b90-57b4-83ed-ba37-27fac4281b06
 func ChunkCount(n int) int {
 	if n <= 16 {
 		return 4
@@ -34,11 +35,11 @@ func ChunkCount(n int) int {
 
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
 // Chunk sizes differ by at most 1, and the larger chunks come first.  (grade 5)
-// Chatgpt: help with SplitChunks implementation.
-// Reconstructed prompt topics:
-// - How to distribute the remaining elements using modulo?
-// - Why do larger chunks come first?
-// - Why does nums[start:end:end] use three indices?
+// AI (Chatgpt): Prompts:
+// "if the numbers cant be divided equally how should I distribute the remaining elements ı use modulo is it true"
+// "How can I make the larger chunks come first"
+// Used to understand the distribution of remaining elements.
+// Link: https://chatgpt.com/share/6b197b90-57b4-83ed-ba37-27fac4281b06
 func SplitChunks(nums []int, k int) [][]int {
 	chunks := make([][]int, k)
 	size := len(nums) / k
@@ -79,6 +80,11 @@ func MergeTwo(a, b []int) []int {
 }
 
 // MergeAll merges any number of sorted chunks into one sorted slice.  (grade 7)
+// AI (Chatgpt): Prompts:
+// "The MergeAll function calls itself. How does that work"
+// "Is it correct to return nil when there are no chunks"
+// Used to understand recursion and empty chunks.
+// Link: https://chatgpt.com/share/6b197b90-57b4-83ed-ba37-27fac4281b06
 func MergeAll(chunks [][]int) []int {
 	if len(chunks) == 0 {
 		return nil
@@ -96,6 +102,11 @@ func MergeAll(chunks [][]int) []int {
 
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
 // and returns only after all of them have finished.                   (grade 8)
+// AI (Chatgpt): Prompts:
+// "Why do we use wg.Add(1) before starting the goroutine"
+// "What happens if I don't use wg.Wait()"
+// Used to understand WaitGroup and goroutines.
+// Link:https://chatgpt.com/share/6b197b90-57b4-83ed-ba37-27fac4281b06
 func SortChunks(chunks [][]int, sortFn func([]int)) {
 	var wg sync.WaitGroup
 
